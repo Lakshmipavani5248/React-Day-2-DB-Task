@@ -1,0 +1,113 @@
+1. What is JSX?
+
+JSX (JavaScript XML) is a feature in React that lets us write HTML-style code directly inside JavaScript.
+It looks like HTML, works inside JS files, and makes UI creation simple and clear.
+
+Example:
+
+const element = <h1>Welcome to React!</h1>;
+
+2. Why JSX?
+
+Makes the code easy to read
+
+Keeps HTML and JavaScript together
+
+Helps React understand UI structure better
+
+Gets converted into plain JavaScript by Babel
+
+3. Embedding JavaScript Expressions in JSX
+
+In JSX, we can place JavaScript expressions inside { }.
+These expressions can be values, calculations, function calls, or conditions.
+
+Examples of allowed expressions:
+
+--> Variables
+
+--> Functions
+
+--> Arithmetic operations
+
+--> Ternary operators
+
+--> Array methods like .map() and .filter()
+
+Example:
+
+const name = "Pavani";
+return <h2>Hello {name}</h2>;
+
+
+Valid expressions:
+
+{10 + 20}
+{username.toUpperCase()}
+{isLoggedIn ? "Welcome!" : "Please Login"}
+{items.map(i => <li>{i}</li>)}
+
+4. What CANNOT be used directly in JSX?
+
+JSX does not allow JavaScript statements because JSX only accepts expressions.
+
+You cannot use:
+
+if
+
+for
+
+while
+
+switch
+
+function declarations
+
+Invalid example:
+
+return <div>{if (x > 10) console.log("Hello")}</div>;
+
+
+---> Instead, use a ternary operator or write logic outside JSX.
+
+
+Program: 
+
+
+import React from "react";
+
+function App() {
+  const name = "Pavani";
+  const marks = 85;
+
+
+  const boxStyle = 
+{
+    backgroundColor: "lightblue",
+    padding: "15px",
+    borderRadius: "10px",
+    fontSize: "20px"
+  };
+
+  return (
+    <div>
+      <h1>React JSX Example</h1>
+
+      {/* Embedding JS Expressions */}
+      <p>Hello, {name}! 👋</p>
+      <p>Your Marks: {marks}</p>
+      <p>Result: {marks >= 35 ? "Pass" : "Fail"}</p>
+
+      {/* Inline Object Styling */}
+      <div style={boxStyle}>
+        This box is styled using React object styling.
+      </div>
+    </div>
+  );
+}
+
+export default App;
+
+
+
+
